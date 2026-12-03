@@ -1,0 +1,172 @@
+import @jalvin/runtime.listOf
+import @jalvin/runtime.filter
+
+data class ThemePalette(
+    val isDark: Boolean,
+    val bg: String,
+    val surface: String,
+    val surfaceHover: String,
+    val navBg: String,
+    val border: String,
+    val borderStrong: String,
+    val textPrimary: String,
+    val textSecondary: String,
+    val textMuted: String,
+    val link: String,
+    val tagBg: String,
+    val tagText: String,
+    val btnBg: String,
+    val btnText: String,
+)
+
+val LIGHT_PALETTE = ThemePalette(
+    isDark = false,
+    bg = "#fafafa",
+    surface = "#ffffff",
+    surfaceHover = "#f4f4f5",
+    navBg = "rgba(250, 250, 250, 0.88)",
+    border = "#e4e4e7",
+    borderStrong = "#d4d4d8",
+    textPrimary = "#09090b",
+    textSecondary = "#3f3f46",
+    textMuted = "#71717a",
+    link = "#1d4ed8",
+    tagBg = "#f4f4f5",
+    tagText = "#3f3f46",
+    btnBg = "#18181b",
+    btnText = "#fafafa",
+)
+
+val DARK_PALETTE = ThemePalette(
+    isDark = true,
+    bg = "#0c0d0f",
+    surface = "#131518",
+    surfaceHover = "#1b1e23",
+    navBg = "rgba(12, 13, 15, 0.88)",
+    border = "#23262c",
+    borderStrong = "#323740",
+    textPrimary = "#f4f4f5",
+    textSecondary = "#b4b8c0",
+    textMuted = "#7c828d",
+    link = "#60a5fa",
+    tagBg = "#1b1e23",
+    tagText = "#c8ccd4",
+    btnBg = "#f4f4f5",
+    btnText = "#09090b",
+)
+
+fun getPalette(isDark: Boolean): ThemePalette {
+    return if (isDark) DARK_PALETTE else LIGHT_PALETTE
+}
+
+val GITHUB_URL = "https://github.com/Sixstringcal"
+val JALVIN_REPO_URL = "https://github.com/Sixstringcal/jalvin"
+val JALVIN_DOCS_URL = "https://jalvin.calvinnielson.com"
+val AVATAR_URL = "https://avatars.githubusercontent.com/u/8561825?v=4"
+
+val CORE_SKILLS: List<String> = listOf(
+    "Mobile Development",
+    "Kotlin",
+    "Java",
+    "TypeScript",
+    "C++",
+    "Rust",
+    "Declarative UI",
+    "Compilers & Tooling",
+)
+
+data class ProjectItem(
+    val id: String,
+    val name: String,
+    val summary: String,
+    val category: String,
+    val year: String,
+    val stack: List<String>,
+    val repoUrl: String,
+    val liveUrl: String,
+    val liveLabel: String,
+    val secondaryUrl: String,
+    val secondaryLabel: String,
+)
+
+val PROJECT_CATEGORIES: List<String> = listOf(
+    "All",
+    "Languages & UI",
+    "Hardware",
+    "Apps & Solvers",
+)
+
+val PROJECTS: List<ProjectItem> = listOf(
+    ProjectItem(
+        id = "jalvin",
+        name = "Jalvin",
+        summary = "A statically-typed, Kotlin-inspired language that compiles to TypeScript and Vanilla DOM, targeting web, Android, iOS, Wear OS, and CarPlay. Includes declarative component functions, StateFlow/ViewModel state management, coroutines, and compile-time null safety. This site is written in Jalvin.",
+        category = "Languages & UI",
+        year = "2026",
+        stack = listOf("TypeScript", "Compiler", "UI Runtime", "Vite"),
+        repoUrl = "https://github.com/Sixstringcal/jalvin",
+        liveUrl = "https://jalvin.calvinnielson.com",
+        liveLabel = "Docs",
+        secondaryUrl = "",
+        secondaryLabel = "",
+    ),
+    ProjectItem(
+        id = "opensmartcube",
+        name = "OpenSmartCube",
+        summary = "Open-source hardware, C++ firmware, and WebBluetooth protocol for retrofitting non-smart twisty puzzles (Square-1, Pyraminx, Megaminx, Skewb) into smart puzzles for ~$7 per kit. Uses passive magnets in outer pieces and interrupt-driven Hall sensors in the core for 6-12 months of coin-cell battery life.",
+        category = "Hardware",
+        year = "2026",
+        stack = listOf("C++", "BLE GATT", "WebBluetooth", "Hardware"),
+        repoUrl = "https://github.com/Sixstringcal/OpenSmartCube",
+        liveUrl = "",
+        liveLabel = "",
+        secondaryUrl = "",
+        secondaryLabel = "",
+    ),
+    ProjectItem(
+        id = "fmc-tools",
+        name = "FMC Grader & HTR Web",
+        summary = "Web applications for competitive Fewest Moves Challenge (FMC) grading, Domino Reduction, and Half-Turn Reduction (HTR) analysis, alongside fmc-buddy.",
+        category = "Apps & Solvers",
+        year = "2025-2026",
+        stack = listOf("TypeScript", "JavaScript", "Algorithms"),
+        repoUrl = "https://github.com/Sixstringcal/fmc-buddy",
+        liveUrl = "https://fmc-grader.vercel.app",
+        liveLabel = "FMC Grader",
+        secondaryUrl = "https://htr-web.vercel.app",
+        secondaryLabel = "HTR Web",
+    ),
+    ProjectItem(
+        id = "keyboardhero",
+        name = "KeyboardHero",
+        summary = "A keyboard-driven rhythm game written in Rust.",
+        category = "Apps & Solvers",
+        year = "2026",
+        stack = listOf("Rust"),
+        repoUrl = "https://github.com/Sixstringcal/KeyboardHero",
+        liveUrl = "",
+        liveLabel = "",
+        secondaryUrl = "",
+        secondaryLabel = "",
+    ),
+    ProjectItem(
+        id = "sq1-fto",
+        name = "OptimalSq1Solver & FTODrawer",
+        summary = "Optimal Square-1 puzzle solver and puzzle state visualization tools written in Java.",
+        category = "Apps & Solvers",
+        year = "2020-2023",
+        stack = listOf("Java", "Algorithms"),
+        repoUrl = "https://github.com/Sixstringcal/OptimalSq1Solver",
+        liveUrl = "",
+        liveLabel = "",
+        secondaryUrl = "",
+        secondaryLabel = "",
+    ),
+)
+
+fun getFilteredProjects(category: String): List<ProjectItem> {
+    if (category == "All") {
+        return PROJECTS
+    }
+    return filter(PROJECTS, { item -> item.category == category })
+}

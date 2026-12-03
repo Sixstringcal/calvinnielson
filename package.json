@@ -1,0 +1,24 @@
+{
+  "name": "calvinnielson-com",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "jalvin dev",
+    "build": "jalvin build",
+    "check": "jalvin check",
+    "preview": "vite preview --host 127.0.0.1 --port 3000"
+  },
+  "dependencies": {
+    "@jalvin/runtime": "^2.0.53",
+    "@jalvin/ui": "^2.0.53"
+  },
+  "devDependencies": {
+    "@jalvin/cli": "^2.0.53",
+    "@jalvin/compiler": "^2.0.53",
+    "@jalvin/vite-plugin": "^2.0.53",
+    "vite": "^5.4.19"
+  },
+  "overrides": {
+    "@jalvin/compiler": "^2.0.53"
+  }
+}

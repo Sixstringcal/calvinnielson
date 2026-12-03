@@ -1,0 +1,15 @@
+# Jalvin project configuration
+name = calvinnielson-com
+version = 1.0.0
+
+rootDir = src
+outDir = dist
+
+# Enable TypeScript type annotations in emitted code
+emitTypes = false
+
+# UI / Vite options for 'jalvin dev'
+entryFile = src/main.jalvin
+entryComponent = PersonalSiteApp
+title = Calvin Nielson — Software Engineer
+port = 3000

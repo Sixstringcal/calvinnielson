@@ -1,0 +1,118 @@
+import @jalvin/ui.Box
+import @jalvin/ui.Row
+import @jalvin/ui.Text
+import @jalvin/ui.Card
+import @jalvin/ui.Modifier
+import @jalvin/ui.TextStyle
+import src.models.SiteData.ThemePalette
+import src.services.DomHelpers.scrollToSection
+
+component fun NavItem(label: String, sectionId: String, theme: ThemePalette) {
+    return Card(
+        modifier = Modifier
+            .padding("4px 8px")
+            .background("transparent")
+            .border("none")
+            .borderRadius(6)
+            .boxShadow("none")
+            .cursor("pointer")
+            .className("text-link"),
+        elevation = 0,
+        outlined = false,
+        onClick = { scrollToSection(sectionId) }
+    ) {
+        Text(
+            text = label,
+            style = TextStyle.bodySmall,
+            modifier = Modifier.Default.fontSize(14).fontWeight(500),
+            color = theme.textSecondary,
+        )
+    }
+}
+
+component fun Navbar(theme: ThemePalette, onToggleTheme: () -> Unit) {
+    val toggleLabel: String = if (theme.isDark) "Light" else "Dark"
+
+    return Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .position("sticky")
+            .top(0)
+            .zIndex(50)
+            .background(theme.navBg)
+            .boxShadow("0 1px 0 " + theme.border)
+            .className("nav-blur")
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding("14px 0")
+                .className("page-container")
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = "spaceBetween",
+                verticalAlignment = "center",
+                spacing = 12
+            ) {
+                Card(
+                    modifier = Modifier
+                        .padding(0)
+                        .background("transparent")
+                        .border("none")
+                        .boxShadow("none")
+                        .cursor("pointer"),
+                    elevation = 0,
+                    outlined = false,
+                    onClick = { scrollToSection("top") }
+                ) {
+                    Text(
+                        text = "Calvin Nielson",
+                        style = TextStyle.titleSmall,
+                        modifier = Modifier.Default
+                            .fontSize(15)
+                            .fontWeight(600)
+                            .letterSpacing("-0.015em"),
+                        color = theme.textPrimary,
+                    )
+                }
+
+                Row(verticalAlignment = "center", spacing = 14) {
+                    Row(
+                        modifier = Modifier.className("hide-sm"),
+                        verticalAlignment = "center",
+                        spacing = 6
+                    ) {
+                        NavItem(label = "Experience", sectionId = "experience", theme = theme)
+                        NavItem(label = "Projects", sectionId = "projects", theme = theme)
+                        NavItem(label = "About", sectionId = "about", theme = theme)
+                    }
+
+                    Card(
+                        modifier = Modifier
+                            .padding("5px 11px")
+                            .background(theme.surface)
+                            .border("1px solid " + theme.border)
+                            .borderRadius(6)
+                            .boxShadow("none")
+                            .cursor("pointer")
+                            .className("project-card"),
+                        elevation = 0,
+                        outlined = false,
+                        onClick = onToggleTheme
+                    ) {
+                        Text(
+                            text = toggleLabel,
+                            style = TextStyle.labelSmall,
+                            modifier = Modifier.Default
+                                .fontFamily("'JetBrains Mono', monospace")
+                                .fontSize(12)
+                                .fontWeight(500),
+                            color = theme.textSecondary,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

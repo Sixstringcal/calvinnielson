@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.jalvin/
+.DS_Store
+*.log

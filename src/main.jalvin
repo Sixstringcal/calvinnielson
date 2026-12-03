@@ -1,0 +1,51 @@
+import @jalvin/runtime.collectAsState
+import @jalvin/ui.Box
+import @jalvin/ui.Column
+import @jalvin/ui.Modifier
+import src.models.SiteData.ThemePalette
+import src.models.SiteData.getPalette
+import src.services.DomHelpers.injectSiteStyles
+import src.viewmodels.SiteViewModel.SiteViewModel
+import src.components.Navbar.Navbar
+import src.components.HeroSection.HeroSection
+import src.components.ProjectsSection.ProjectsSection
+import src.components.FooterSection.FooterSection
+
+val siteViewModel = SiteViewModel()
+
+fun main() {
+    injectSiteStyles(false)
+}
+
+component fun PersonalSiteApp() {
+    val isDark: Boolean = collectAsState(siteViewModel.isDarkTheme)
+    val selectedCategory: String = collectAsState(siteViewModel.selectedCategory)
+
+    injectSiteStyles(isDark)
+    val theme: ThemePalette = getPalette(isDark)
+
+    return Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .minHeight("100vh")
+            .background(theme.bg)
+            .color(theme.textPrimary)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth(), spacing = 0) {
+            Navbar(
+                theme = theme,
+                onToggleTheme = { siteViewModel.toggleTheme() },
+            )
+
+            HeroSection(theme = theme)
+
+            ProjectsSection(
+                theme = theme,
+                selectedCategory = selectedCategory,
+                onSelectCategory = { cat -> siteViewModel.selectCategory(cat) },
+            )
+
+            FooterSection(theme = theme)
+        }
+    }
+}

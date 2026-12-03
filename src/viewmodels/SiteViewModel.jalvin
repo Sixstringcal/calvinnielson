@@ -1,0 +1,15 @@
+import @jalvin/runtime.ViewModel
+import @jalvin/runtime.MutableStateFlow
+
+class SiteViewModel : ViewModel() {
+    val isDarkTheme = MutableStateFlow(false)
+    val selectedCategory = MutableStateFlow("All")
+
+    fun toggleTheme() {
+        this.isDarkTheme.value = !this.isDarkTheme.value
+    }
+
+    fun selectCategory(category: String) {
+        this.selectedCategory.value = category
+    }
+}

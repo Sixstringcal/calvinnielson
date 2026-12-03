@@ -1,0 +1,149 @@
+import @jalvin/ui.Box
+import @jalvin/ui.Row
+import @jalvin/ui.Column
+import @jalvin/ui.Text
+import @jalvin/ui.Card
+import @jalvin/ui.Modifier
+import @jalvin/ui.TextStyle
+import src.models.SiteData.ThemePalette
+import src.models.SiteData.GITHUB_URL
+import src.models.SiteData.JALVIN_REPO_URL
+import src.services.DomHelpers.openExternal
+
+component fun FooterLink(label: String, url: String, theme: ThemePalette) {
+    return Card(
+        modifier = Modifier
+            .padding(0)
+            .background("transparent")
+            .border("none")
+            .boxShadow("none")
+            .cursor("pointer")
+            .className("text-link"),
+        elevation = 0,
+        outlined = false,
+        onClick = { openExternal(url) }
+    ) {
+        Text(
+            text = label,
+            style = TextStyle.labelSmall,
+            modifier = Modifier.Default.fontSize(13).fontWeight(500),
+            color = theme.textSecondary,
+        )
+    }
+}
+
+component fun FooterSection(theme: ThemePalette) {
+    return Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding("40px 0 64px 0")
+            .className("section-about section-anchor")
+    ) {
+        Box(modifier = Modifier.className("page-container")) {
+            Column(modifier = Modifier.fillMaxWidth(), spacing = 36) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height("1px")
+                        .background(theme.border)
+                ) {}
+
+                Column(modifier = Modifier.fillMaxWidth(), spacing = 16) {
+                    Text(
+                        text = "OUTSIDE OF WORK",
+                        style = TextStyle.labelSmall,
+                        modifier = Modifier.Default
+                            .fontFamily("'JetBrains Mono', monospace")
+                            .fontSize(11.5)
+                            .fontWeight(500)
+                            .letterSpacing("0.08em"),
+                        color = theme.textMuted,
+                    )
+
+                    Box(modifier = Modifier.fillMaxWidth().className("two-col-grid")) {
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding("18px 20px")
+                                .background(theme.surface)
+                                .border("1px solid " + theme.border)
+                                .borderRadius(10)
+                                .boxShadow("none"),
+                            elevation = 0,
+                            outlined = false
+                        ) {
+                            Column(spacing = 6) {
+                                Text(
+                                    text = "Music",
+                                    style = TextStyle.titleSmall,
+                                    modifier = Modifier.Default.fontSize(15).fontWeight(600),
+                                    color = theme.textPrimary,
+                                )
+                                Text(
+                                    text = "I play and work on music in my free time.",
+                                    style = TextStyle.bodyMedium,
+                                    modifier = Modifier.Default.fontSize(14).lineHeight("1.6"),
+                                    color = theme.textSecondary,
+                                )
+                            }
+                        }
+
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding("18px 20px")
+                                .background(theme.surface)
+                                .border("1px solid " + theme.border)
+                                .borderRadius(10)
+                                .boxShadow("none"),
+                            elevation = 0,
+                            outlined = false
+                        ) {
+                            Column(spacing = 6) {
+                                Text(
+                                    text = "Building Things",
+                                    style = TextStyle.titleSmall,
+                                    modifier = Modifier.Default.fontSize(15).fontWeight(600),
+                                    color = theme.textPrimary,
+                                )
+                                Text(
+                                    text = "I enjoy building tools and hardware projects from scratch, from compilers and UI frameworks to embedded firmware.",
+                                    style = TextStyle.bodyMedium,
+                                    modifier = Modifier.Default.fontSize(14).lineHeight("1.6"),
+                                    color = theme.textSecondary,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height("1px")
+                        .background(theme.border)
+                ) {}
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = "spaceBetween",
+                    verticalAlignment = "center",
+                    wrap = true,
+                    spacing = 12
+                ) {
+                    Text(
+                        text = "Calvin Nielson",
+                        style = TextStyle.labelSmall,
+                        modifier = Modifier.Default.fontSize(13),
+                        color = theme.textMuted,
+                    )
+
+                    Row(verticalAlignment = "center", spacing = 16) {
+                        FooterLink(label = "GitHub", url = GITHUB_URL, theme = theme)
+                        FooterLink(label = "Built in Jalvin", url = JALVIN_REPO_URL, theme = theme)
+                    }
+                }
+            }
+        }
+    }
+}

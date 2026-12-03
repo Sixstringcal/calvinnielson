@@ -1,0 +1,225 @@
+import @jalvin/ui.Box
+import @jalvin/ui.Row
+import @jalvin/ui.Column
+import @jalvin/ui.Text
+import @jalvin/ui.Card
+import @jalvin/ui.Modifier
+import @jalvin/ui.TextStyle
+import src.models.SiteData.ThemePalette
+import src.models.SiteData.ProjectItem
+import src.models.SiteData.PROJECT_CATEGORIES
+import src.models.SiteData.GITHUB_URL
+import src.models.SiteData.getFilteredProjects
+import src.services.DomHelpers.openExternal
+
+component fun FilterTab(
+    label: String,
+    selectedCategory: String,
+    theme: ThemePalette,
+    onSelect: (String) -> Unit,
+) {
+    val isSelected = selectedCategory == label
+
+    return Card(
+        modifier = Modifier
+            .padding("5px 11px")
+            .background(if (isSelected) theme.btnBg else "transparent")
+            .border(if (isSelected) "1px solid " + theme.btnBg else "1px solid " + theme.border)
+            .borderRadius(6)
+            .boxShadow("none")
+            .cursor("pointer"),
+        elevation = 0,
+        outlined = false,
+        onClick = { onSelect(label) }
+    ) {
+        Text(
+            text = label,
+            style = TextStyle.labelSmall,
+            modifier = Modifier.Default
+                .fontSize(12.5)
+                .fontWeight(if (isSelected) 500 else 400),
+            color = if (isSelected) theme.btnText else theme.textSecondary,
+        )
+    }
+}
+
+component fun InlineLink(label: String, url: String, theme: ThemePalette) {
+    return Card(
+        modifier = Modifier
+            .padding("2px 0")
+            .background("transparent")
+            .border("none")
+            .boxShadow("none")
+            .cursor("pointer")
+            .className("text-link"),
+        elevation = 0,
+        outlined = false,
+        onClick = { openExternal(url) }
+    ) {
+        Text(
+            text = label + " ↗",
+            style = TextStyle.labelMedium,
+            modifier = Modifier.Default
+                .fontSize(13)
+                .fontWeight(500),
+            color = theme.link,
+        )
+    }
+}
+
+component fun ProjectRowCard(project: ProjectItem, theme: ThemePalette) {
+    val hasLive = project.liveUrl != ""
+    val hasSecondary = project.secondaryUrl != ""
+
+    return Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding("20px 22px")
+            .background(theme.surface)
+            .border("1px solid " + theme.border)
+            .borderRadius(10)
+            .boxShadow("none")
+            .className("project-card"),
+        elevation = 0,
+        outlined = false
+    ) {
+        Column(modifier = Modifier.fillMaxWidth(), spacing = 10) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = "spaceBetween",
+                verticalAlignment = "center",
+                wrap = true,
+                spacing = 8
+            ) {
+                Text(
+                    text = project.name,
+                    style = TextStyle.titleMedium,
+                    modifier = Modifier.Default
+                        .fontSize(16.5)
+                        .fontWeight(600)
+                        .letterSpacing("-0.01em"),
+                    color = theme.textPrimary,
+                )
+
+                Text(
+                    text = project.year,
+                    style = TextStyle.labelSmall,
+                    modifier = Modifier.Default
+                        .fontFamily("'JetBrains Mono', monospace")
+                        .fontSize(12),
+                    color = theme.textMuted,
+                )
+            }
+
+            Text(
+                text = project.summary,
+                style = TextStyle.bodyMedium,
+                modifier = Modifier.Default
+                    .fontSize(14.5)
+                    .lineHeight("1.64"),
+                color = theme.textSecondary,
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth().marginTop(4),
+                horizontalArrangement = "spaceBetween",
+                verticalAlignment = "center",
+                wrap = true,
+                spacing = 12
+            ) {
+                Row(spacing = 6, wrap = true) {
+                    for (tech in project.stack) {
+                        Box(
+                            modifier = Modifier
+                                .padding("3px 8px")
+                                .background(theme.tagBg)
+                                .borderRadius(5)
+                        ) {
+                            Text(
+                                text = tech,
+                                style = TextStyle.labelSmall,
+                                modifier = Modifier.Default
+                                    .fontFamily("'JetBrains Mono', monospace")
+                                    .fontSize(11.5),
+                                color = theme.tagText,
+                            )
+                        }
+                    }
+                }
+
+                Row(spacing = 14, verticalAlignment = "center", wrap = true) {
+                    InlineLink(label = "GitHub", url = project.repoUrl, theme = theme)
+                    if (hasLive) {
+                        InlineLink(label = project.liveLabel, url = project.liveUrl, theme = theme)
+                    }
+                    if (hasSecondary) {
+                        InlineLink(label = project.secondaryLabel, url = project.secondaryUrl, theme = theme)
+                    }
+                }
+            }
+        }
+    }
+}
+
+component fun ProjectsSection(
+    theme: ThemePalette,
+    selectedCategory: String,
+    onSelectCategory: (String) -> Unit,
+) {
+    val filteredProjects: List<ProjectItem> = getFilteredProjects(selectedCategory)
+
+    return Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding("40px 0 12px 0")
+            .className("section-projects section-anchor")
+    ) {
+        Box(modifier = Modifier.className("page-container")) {
+            Column(modifier = Modifier.fillMaxWidth(), spacing = 18) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = "spaceBetween",
+                    verticalAlignment = "center",
+                    wrap = true,
+                    spacing = 12
+                ) {
+                    Text(
+                        text = "SELECTED PROJECTS",
+                        style = TextStyle.labelSmall,
+                        modifier = Modifier.Default
+                            .fontFamily("'JetBrains Mono', monospace")
+                            .fontSize(11.5)
+                            .fontWeight(500)
+                            .letterSpacing("0.08em"),
+                        color = theme.textMuted,
+                    )
+
+                    Row(spacing = 6, wrap = true) {
+                        for (cat in PROJECT_CATEGORIES) {
+                            FilterTab(
+                                label = cat,
+                                selectedCategory = selectedCategory,
+                                theme = theme,
+                                onSelect = onSelectCategory,
+                            )
+                        }
+                    }
+                }
+
+                Column(modifier = Modifier.fillMaxWidth(), spacing = 12) {
+                    for (project in filteredProjects) {
+                        ProjectRowCard(project = project, theme = theme)
+                    }
+                }
+
+                Box(modifier = Modifier.marginTop(4)) {
+                    InlineLink(
+                        label = "All repositories on GitHub",
+                        url = GITHUB_URL + "?tab=repositories",
+                        theme = theme,
+                    )
+                }
+            }
+        }
+    }
+}
