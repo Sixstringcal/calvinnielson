@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CubeGym — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #555555;
+      --border: #e5e7eb;
+      --card: #f9fafb;
+      --accent: #0066cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --fg: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #262a33;
+        --card: #171a21;
+        --accent: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+    p, li {
+      font-size: 1rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .callout {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CubeGym Privacy Policy</h1>
+      <p class="meta">Developer: Calvin Nielson &middot; Effective Date: December 2, 2026</p>
+    </header>
+
+    <p>
+      This Privacy Policy explains how <strong>CubeGym</strong> ("the App"), developed by Calvin Nielson,
+      collects, uses, stores, and protects your information on Android and iOS.
+    </p>
+
+    <h2>1. Local Data Storage</h2>
+    <p>
+      Your practice statistics (including solve times, average times, and slice counts), app preferences,
+      and locally saved custom algorithms are stored directly on your device in a local database.
+      This local data stays on your device and is not uploaded to our servers unless you explicitly choose to share it.
+    </p>
+
+    <h2>2. Account Sign-In &amp; Algorithm Submissions</h2>
+    <p>
+      Signing in is optional. If you choose to sign in (via Google Sign-In or Apple Sign-In) in order to submit
+      custom algorithms for specific cases, we collect and store:
+    </p>
+    <ul>
+      <li>Your account identifier (UID), display name, and email address via Firebase Authentication.</li>
+      <li>The custom algorithms you submit, stored in Firebase Firestore so other users of CubeGym can view and use them after moderation/approval.</li>
+    </ul>
+    <p>
+      Submissions are associated with your account ID and email address solely for security, attribution, and moderation purposes.
+    </p>
+
+    <h2>3. Third-Party Services</h2>
+    <p>CubeGym uses the following Google Firebase services to operate:</p>
+    <ul>
+      <li><strong>Firebase Authentication &amp; Google Sign-In:</strong> Verifies your identity when you opt in to signing in and submitting custom algorithms.</li>
+      <li><strong>Firebase Firestore:</strong> Stores and syncs community-shared algorithms and puzzle case data.</li>
+      <li><strong>Firebase Analytics:</strong> Collects basic, aggregated app usage and performance metrics to help improve stability and features.</li>
+    </ul>
+    <p>
+      We do <strong>not</strong> sell, rent, or trade your personal information to third parties.
+      For details on how Google handles Firebase data, see the
+      <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+    </p>
+
+    <h2 id="account-deletion">4. Data Retention &amp; Account Deletion</h2>
+    <div class="callout">
+      <p style="margin-top: 0;">
+        You may delete your account and associated personal data at any time:
+      </p>
+      <ul>
+        <li><strong>Local data:</strong> Clear the app's storage or uninstall CubeGym to remove all locally stored solve times, stats, and settings immediately.</li>
+        <li><strong>Account &amp; cloud data:</strong> Request deletion of your Firebase Authentication account and any email/account metadata linked to submitted algorithms by emailing <a href="mailto:sixstringcal@gmail.com">sixstringcal@gmail.com</a> with the subject line <em>"CubeGym Account Deletion Request"</em> from the email address associated with your account.</li>
+      </ul>
+      <p style="margin-bottom: 0;">
+        Verified deletion requests are processed within 30 days. Approved public cubing algorithms may remain anonymized in the community database without any link to your name or email.
+      </p>
+    </div>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      CubeGym does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).
+      If you believe a child has provided personal data through the App, please contact us so we can delete it promptly.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. Any updates will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or your data, contact Calvin Nielson at
+      <a href="mailto:sixstringcal@gmail.com">sixstringcal@gmail.com</a>.
+    </p>
+
+    <footer>
+      <a href="https://calvinnielson.com">&larr; Back to calvinnielson.com</a>
+    </footer>
+  </main>
+</body>
+</html>
